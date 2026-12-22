@@ -1,0 +1,19 @@
+manifestVersion: 1
+id: mark-media-centre
+name: Media Centre
+tagline: Media requests, downloads and streaming
+category: media
+version: '0.1.0'
+port: 8095
+description: Scryer, Weaver, Gluetun and Jellyfin in one application. Configure Surfshark before enabling downloads.
+developer: Mark
+website: https://www.scryer.media/
+submitter: Mark
+submission: https://github.com/getumbrel/umbrel-community-app-store
+repo: https://github.com/scryer-media/scryer
+support: https://github.com/scryer-media/scryer/issues
+dependencies: []
+path: ''
+defaultUsername: ''
+defaultPassword: ''
+releaseNotes: Initial experimental package.
