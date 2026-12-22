@@ -1,19 +1,28 @@
-manifestVersion: 1
+manifestVersion: 1.1
 id: mark-media-centre
-name: Media Centre
-tagline: Media requests, downloads and streaming
 category: media
-version: '0.2.0'
-port: 8095
-description: Scryer, Weaver, Gluetun and Jellyfin in one application. Configure Surfshark before enabling downloads.
+name: Media Centre
+version: "0.2.1"
+tagline: Media requests, downloads and streaming
+description: >-
+  An all-in-one media centre combining Scryer,
+  Weaver, Gluetun and Jellyfin with Surfshark
+  WireGuard VPN protection.
 developer: Mark
 website: https://www.scryer.media/
-submitter: Mark
-submission: https://github.com/getumbrel/umbrel-community-app-store
-repo: https://github.com/scryer-media/scryer
-support: https://github.com/scryer-media/scryer/issues
 dependencies: []
-path: ''
-defaultUsername: ''
-defaultPassword: ''
-releaseNotes: Use existing Home/Media-Centre storage; private Weaver port.
+repo: https://github.com/markbown-bot/umbrel-media-centre
+support: https://github.com/markbown-bot/umbrel-media-centre/issues
+port: 8095
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  Updated application manifest for Umbrel compatibility.
+torOnly: false
+permissions:
+  - STORAGE_DOWNLOADS
+  - GPU
+submitter: Mark
+submission: https://github.com/markbown-bot/umbrel-media-centre
