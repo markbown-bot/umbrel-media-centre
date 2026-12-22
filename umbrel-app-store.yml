@@ -1,4 +1,28 @@
-id: mark
-name: Mark's 
-gallery: []
+manifestVersion: 1.1
+id: mark-media-centre
+category: media
+name: Media Centre
+version: "0.2.1"
+tagline: Media requests, downloads and streaming
+description: >-
+  An all-in-one media centre combining Scryer,
+  Weaver, Gluetun and Jellyfin with Surfshark
+  WireGuard VPN protection.
+developer: Mark
+website: https://www.scryer.media/
 dependencies: []
+repo: https://github.com/markbown-bot/umbrel-media-centre
+support: https://github.com/markbown-bot/umbrel-media-centre/issues
+port: 8095
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  Updated application manifest for Umbrel compatibility.
+torOnly: false
+permissions:
+  - STORAGE_DOWNLOADS
+  - GPU
+submitter: Mark
+submission: https://github.com/markbown-bot/umbrel-media-centre
