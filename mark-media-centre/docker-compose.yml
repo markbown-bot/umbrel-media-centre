@@ -1,0 +1,62 @@
+version: '3.7'
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mark-media-centre_scryer_1
+      APP_PORT: 8080
+  scryer:
+    image: ghcr.io/scryer-media/scryer:latest
+    restart: unless-stopped
+    environment:
+      SCRYER_REQUIRE_SETUP_CODE: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/scryer:/config
+      - ${UMBREL_ROOT}/home/Media-Centre:/data
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    restart: unless-stopped
+    cap_add: [NET_ADMIN]
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      VPN_SERVICE_PROVIDER: surfshark
+      VPN_TYPE: wireguard
+      WIREGUARD_PRIVATE_KEY: ${MEDIA_VPN_KEY:-}
+      WIREGUARD_ADDRESSES: ${MEDIA_VPN_ADDRESS:-}
+      SERVER_COUNTRIES: United Kingdom
+      SERVER_CITIES: London
+      FIREWALL: 'on'
+      FIREWALL_INPUT_PORTS: '9090'
+      TZ: Europe/London
+    volumes:
+      - ${APP_DATA_DIR}/data/gluetun:/gluetun
+    ports:
+      - '127.0.0.1:9090:9090'
+  weaver:
+    image: ghcr.io/scryer-media/weaver:latest
+    restart: unless-stopped
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      WEAVER_BOOTSTRAP_LOGIN_USERNAME: admin
+      WEAVER_BOOTSTRAP_LOGIN_PASSWORD: ${MEDIA_WEAVER_PASSWORD:-}
+      WEAVER_INTERMEDIATE_DIR: /data/intermediate
+      WEAVER_COMPLETE_DIR: /data/downloads
+    volumes:
+      - ${APP_DATA_DIR}/data/weaver:/config
+      - ${UMBREL_ROOT}/home/Media-Centre:/data
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    restart: unless-stopped
+    ports:
+      - '8096:8096'
+    volumes:
+      - ${APP_DATA_DIR}/data/jellyfin:/config
+      - ${APP_DATA_DIR}/data/jellyfin-cache:/cache
+      - ${UMBREL_ROOT}/home/Media-Centre:/data:ro
+    # Uncomment only after confirming /dev/dri exists on the host.
+    # devices:
+    #   - /dev/dri:/dev/dri
+
